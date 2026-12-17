@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f3ed" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#171e1a" media="(prefers-color-scheme: dark)">
+    <meta name="description" content="ふたりの支出と精算がすぐ分かる家庭用家計簿">
+    <title>ふたり家計簿</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="stylesheet" href="./styles.css">
+    <!-- 読み込みを並列にする：モジュールの連鎖と家計簿データの取得を最初から同時に始める -->
+    <link rel="modulepreload" href="./js/app.js">
+    <link rel="modulepreload" href="./js/domain.js">
+    <link rel="modulepreload" href="./js/store.js">
+    <link rel="modulepreload" href="./js/memo.js">
+    <link rel="modulepreload" href="./js/memo-core.js">
+    <link rel="modulepreload" href="./js/confirm-dialog.js">
+    <link rel="preload" href="/api/state" as="fetch" crossorigin="anonymous">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="家計簿">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  </head>
+  <body>
+    <div id="app"><div id="initial-loading" class="empty-state card" role="status"><h1>家計簿を読み込んでいます</h1><p>表示が進まない場合は、<a href="">ページを再読み込み</a>してください。</p><div id="initial-help" class="recovery-help" hidden><strong>まだ開けないとき</strong><ol><li>iPhoneの通信を確認する</li><li>家計簿を動かすPCの電源とアプリの起動を確認する</li></ol></div></div></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script>
+      setTimeout(() => {
+        const loading = document.getElementById("initial-loading");
+        if (!loading) return;
+        try {
+          if (!sessionStorage.getItem("futari-kakeibo:boot-retry")) {
+            sessionStorage.setItem("futari-kakeibo:boot-retry", "1");
+            location.reload();
+            return;
+          }
+        } catch { /* 再読み込みリンクはそのまま使える */ }
+        loading.querySelector("h1").textContent = "家計簿を開けません";
+        document.getElementById("initial-help").hidden = false;
+      }, 17000);
+    </script>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "futari-kakeibo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sh scripts/node.sh scripts/server.js",
+    "check:mobile-layout": "sh scripts/node.sh scripts/check-mobile-layout.js",
+    "backup:memo": "sh scripts/node.sh scripts/memo-backup.js",
+    "test": "sh scripts/node.sh --test",
+    "lint": "sh scripts/node.sh scripts/lint.js",
+    "typecheck": "sh scripts/node.sh --check js/domain.js && sh scripts/node.sh --check js/store.js && sh scripts/node.sh --check js/app.js && sh scripts/node.sh --check js/memo-core.js && sh scripts/node.sh --check js/memo.js && sh scripts/node.sh --check js/confirm-dialog.js && sh scripts/node.sh --check scripts/state-db.js && sh scripts/node.sh --check scripts/memo-db.js && sh scripts/node.sh --check scripts/memo-backup.js && sh scripts/node.sh --check scripts/change-log.js && sh scripts/node.sh --check scripts/exchange-rates.js && sh scripts/node.sh --check scripts/server.js && sh scripts/node.sh --check scripts/check-mobile-layout.js && sh scripts/node.sh --check scripts/export-data.js",
+    "build": "sh scripts/node.sh scripts/build.js",
+    "export:data": "sh scripts/node.sh scripts/export-data.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.3"
+  },
+  "engines": {
+    "node": ">=24.22.2 <25"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.64.1"
+  }
+}

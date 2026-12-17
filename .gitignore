@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/
+personal/
+.runtime/
+.env*
+.DS_Store
+*.sqlite*
+*.tmp
+*.xlsx
+*.csv
+futari-kakeibo-*.json
